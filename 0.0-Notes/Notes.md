@@ -14,3 +14,7 @@
 
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 Set-ExecutionPolicy -Scope Process Bypass
+
+
+# JWT
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
