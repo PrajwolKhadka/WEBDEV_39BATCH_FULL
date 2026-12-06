@@ -5,8 +5,7 @@ export default function Hero() {
     <section id="top" className="bg-linear-to-b from-brand-50 to-white">
       <Container className="py-16 text-center sm:py-24">
         <p
-          className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm
-font-semibold text-brand-700"
+          className="inline-block px-3 py-1 text-sm font-semibold text-brand-700"
         >
           Campus Management System
         </p>
