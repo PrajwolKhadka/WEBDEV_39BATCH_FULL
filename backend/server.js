@@ -5,9 +5,10 @@ import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
 import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
-
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js"
+
+import { protect } from "./src/middleware/authMiddleware.js";
 
 const app = express();
 const PORT = 8000;
@@ -28,7 +29,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.use("/api/students", studentsRoutes);
+// app.use("/api/students", studentsRoutes);
+app.use("/api/students", protect, studentsRoutes);
 app.use("/api/auth", authRoutes);
 
 

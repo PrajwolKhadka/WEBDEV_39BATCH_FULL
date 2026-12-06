@@ -18,3 +18,12 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 # JWT
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# React 
+npm create vite@latest frontend -- --templet react
+cd frontend
+npm install
+
+# Tailwind
+npm install tailwindcss @tailwindcss/vite
+npm install react-router-dom
