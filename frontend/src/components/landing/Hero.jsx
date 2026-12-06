@@ -10,8 +10,7 @@ export default function Hero() {
           Campus Management System
         </p>
         <h1
-          className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900
-sm:text-5xl lg:text-6xl"
+          className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
         >
           Run your campus from one place
         </h1>
