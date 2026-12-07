@@ -1,6 +1,14 @@
 import { useState } from "react";
 import Container from "./Container";
 import Button from "../ui/Button";
+
+//Link: 
+//import {Link} from "react-router-dom";
+//changes:
+//for example <a href="#top"> is changed to <Link to="/">......</Link>
+//<Button as="a" href="#login"> gets changed to <Button as={Link} to="/login">......</Button>
+
+
 const links = [
   { label: "Features", href: "#features" },
   { label: "How it works", href: "#how" },
@@ -10,8 +18,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   return (
     <header
-      className="sticky top-0 z-20 border-b border-slate-200 bg-white/90
-backdrop-blur"
+      className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur"
     >
       <Container className="flex h-16 items-center justify-between">
         <a href="#top" className="text-xl font-bold text-brand-700">
@@ -38,8 +45,7 @@ backdrop-blur"
         </div>
         <button
           type="button"
-          className="min-h-11 rounded-lg px-4 font-semibold text-slate-700
-hover:bg-slate-100 md:hidden"
+          className="min-h-11 rounded-lg px-4 font-semibold text-slate-700 hover:bg-slate-100 md:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
         >
@@ -54,8 +60,7 @@ hover:bg-slate-100 md:hidden"
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base text-slate-700
-hover:bg-slate-100"
+                className="rounded-lg px-3 py-3 text-base text-slate-700 hover:bg-slate-100"
               >
                 {link.label}
               </a>

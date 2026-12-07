@@ -12,6 +12,7 @@ export default function CallToAction() {
           <p className="mx-auto mt-3 max-w-xl text-brand-100">
             Create your free account and see your campus in one place.
           </p>
+          {/* Update with link here as well */}
           <div className="mt-8 flex justify-center">
             <Button as="a" href="#" variant="light">
               Create an account

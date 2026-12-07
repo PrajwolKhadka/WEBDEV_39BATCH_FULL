@@ -19,6 +19,7 @@ export default function Hero() {
           to use portal that works on every screen.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          {/* Update with link here as well */}
           <Button as="a" href="#" className="sm:min-w-44">
             Get started
           </Button>
