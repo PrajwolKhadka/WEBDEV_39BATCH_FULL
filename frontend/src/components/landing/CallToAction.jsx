@@ -13,7 +13,7 @@ export default function CallToAction() {
             Create your free account and see your campus in one place.
           </p>
           {/* Update with link here as well */}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex justify-center">    
             <Button as="a" href="#" variant="light">
               Create an account
             </Button>
