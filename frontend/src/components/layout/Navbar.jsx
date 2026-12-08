@@ -3,7 +3,7 @@ import Container from "./Container";
 import Button from "../ui/Button";
 
 //Link: 
-//import {Link} from "react-router-dom";
+import {Link} from "react-router-dom";
 //changes:
 //for example <a href="#top"> is changed to <Link to="/">......</Link>
 //<Button as="a" href="#login"> gets changed to <Button as={Link} to="/login">......</Button>
@@ -21,9 +21,9 @@ export default function Navbar() {
       className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur"
     >
       <Container className="flex h-16 items-center justify-between">
-        <a href="#top" className="text-xl font-bold text-brand-700">
+        <Link to="/" className="text-xl font-bold text-brand-700">
           CampusHub
-        </a>
+        </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {links.map((link) => (
             <a
@@ -36,10 +36,10 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
-          <Button as="a" href="#" variant="ghost">
+          <Button as={Link} to="/login" variant="ghost">
             Log in
           </Button>
-          <Button as="a" href="#">
+          <Button as={Link} to="/register">
             Get started
           </Button>
         </div>
@@ -66,10 +66,10 @@ export default function Navbar() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2">
-              <Button as="a" href="#" variant="outline">
+              <Button as={Link} to="/login" variant="outline">
                 Log in
               </Button>
-              <Button as="a" href="#">
+              <Button as={Link} to="/register">
                 Get started
               </Button>
             </div>
