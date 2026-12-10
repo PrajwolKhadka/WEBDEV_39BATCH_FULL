@@ -1,5 +1,6 @@
 import Container from "../layout/container";
 import Button from "../ui/Button";
+import { Link } from "react-router-dom";
 export default function Hero() {
   return (
     <section id="top" className="bg-linear-to-b from-brand-50 to-white">
@@ -21,7 +22,7 @@ sm:text-5xl lg:text-6xl"
           to use portal that works on every screen.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Button as="a" href="#" className="sm:min-w-44">
+          <Button as={Link} to="/register" className="sm:min-w-44">
             Get started
           </Button>
           <Button as="a" href="#features" variant="outline">
