@@ -8,10 +8,20 @@ import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js"
 
+import cors from "cors";
+
 import { protect } from "./src/middleware/authMiddleware.js";
 
 const app = express();
 const PORT = 8000;
+
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL, 
+    //origin: *
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(cookieParser());
