@@ -11,6 +11,7 @@ import { api } from "./api/client";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
+import Students from "./pages/Students";
 
 export default function App() {
   useEffect(() => {
@@ -30,6 +31,8 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/students" element={<Students />} />
+
         </Route>
 
         <Route path="*" element={<NotFound />} />
