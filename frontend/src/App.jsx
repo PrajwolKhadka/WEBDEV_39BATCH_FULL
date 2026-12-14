@@ -12,6 +12,8 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
 import Students from "./pages/Students";
+import RoleRoute from "./routes/RoleRoute";
+import AdminUsers from "./pages/AdminUsers";
 
 export default function App() {
   useEffect(() => {
@@ -32,7 +34,9 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/students" element={<Students />} />
-
+          <Route element={<RoleRoute roles={["admin"]} />}>
+            <Route path="/admin/users" element={<AdminUsers />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />
