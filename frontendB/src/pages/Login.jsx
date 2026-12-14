@@ -8,7 +8,7 @@ import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
 export default function Login() {
-
+  fetch("http://localhost:8000/api/health", { credentials: "include" }).then(r => r.json()).then(console.log).catch(console.error)
   const { login } = useAuth();
   const location = useLocation();
 

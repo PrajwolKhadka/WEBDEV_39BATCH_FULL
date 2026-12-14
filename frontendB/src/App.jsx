@@ -4,11 +4,13 @@ import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import { api } from "./api/Client";
+import { api } from "./api/client";
 import { useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import Students from "./pages/Students";
+
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);
@@ -24,6 +26,7 @@ export default function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/students" element={<Students />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
