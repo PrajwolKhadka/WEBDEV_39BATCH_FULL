@@ -4,12 +4,14 @@ import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import { api } from "./api/client";
+import { api } from "./api/Client";
 import { useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Students from "./pages/Students";
+import RoleRoute from "./routes/RoleRoute";
+import AdminUsers from "./pages/AdminUsers";
 
 export default function App() {
   useEffect(() => {
