@@ -68,6 +68,11 @@ backdrop-blur"
               <Button as={Link} to="/students" variant="ghost">
                 Students
               </Button>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin/users" variant="ghost">
+                  Users
+                </Button>
+              )}
 
               <Button variant="outline" onClick={handleLogout}>
                 Log out

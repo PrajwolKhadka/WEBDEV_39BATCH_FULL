@@ -12,7 +12,10 @@ import {
   getStudents,
   updateStudent,
 } from "../api/students";
+import { useAuth } from "../hooks/useAuth";
+
 export default function Students() {
+  const {isAdmin} = useAuth();
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -77,14 +80,18 @@ sm:justify-between"
           </h1>
           <p className="mt-1 text-slate-600">{students.length} shown</p>
         </div>
+
+        {isAdmin && (
         <Button className="w-full sm:w-auto" onClick={() => openForm()}>
           Add student
         </Button>
+        )}
+
       </div>
       <div className="mt-6 flex flex-col gap-4">
         <Alert type="success">{notice}</Alert>
         <Alert>{error}</Alert>
-        {editing && (
+        {isAdmin && editing && (
           <StudentForm
             key={editing.id ?? "new"}
             initial={isEditingExisting ? editing : null}
@@ -113,6 +120,7 @@ sm:justify-between"
             <StudentCard
               key={student.id}
               student={student}
+              canManage={isAdmin}
               onEdit={openForm}
               onDelete={handleDelete}
             />
