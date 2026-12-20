@@ -4,7 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import { api } from "./api/Client";
+import { api } from "./api/client";
 import { useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
@@ -13,11 +13,17 @@ import Students from "./pages/Students";
 import RoleRoute from "./routes/RoleRoute";
 import AdminUsers from "./pages/AdminUsers";
 
+
+import { lazy,Suspense } from "react";
+const Profile = lazy(()=> import("./pages/Profile"))
+
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);
   }, []);
   return (
+    <Suspense fallback={<p className="p-10 text-center text-slate-600">Loading Page...</p>}>
+
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
@@ -29,6 +35,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/students" element={<Students />} />
+          <Route path="/profile" element={<Profile />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />
           </Route>
@@ -36,5 +43,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }
