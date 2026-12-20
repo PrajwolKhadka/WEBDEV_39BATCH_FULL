@@ -6,10 +6,11 @@ import { errorHandler } from "./src/middleware/errorHandler.js";
 import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
-import authRoutes from "./src/routes/authRoutes.js"
-
+import authRoutes from "./src/routes/authRoutes.js";
+import path from "node:path";
+import { UPLOAD_ROOT } from "./src/config/paths.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 import cors from "cors";
-
 import { protect } from "./src/middleware/authMiddleware.js";
 
 const app = express();
@@ -17,16 +18,19 @@ const PORT = 8000;
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL, 
+    origin: process.env.CLIENT_URL,
     //origin: *
     credentials: true,
-  })
+  }),
 );
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
-
+app.use(
+  "/uploads/avatar",
+  express.static(path.join(UPLOAD_ROOT, "avatars"), { maxAge: "7d" }),
+);
 
 app.get("/", (req, res) => {
   res.send("backend says hello");
@@ -42,8 +46,7 @@ app.get("/api/health", (req, res) => {
 // app.use("/api/students", studentsRoutes);
 app.use("/api/students", protect, studentsRoutes);
 app.use("/api/auth", authRoutes);
-
-
+app.use("/api/profile", protect, profileRoutes);
 app.get("/api/about", (req, res) => {
   res.json({
     project: "class",
@@ -58,13 +61,13 @@ app.use(errorHandler);
 //   console.log(`Server started on ${PORT}`);
 // });
 
-async function start(){
-  try{
+async function start() {
+  try {
     await initDb();
     app.listen(PORT, () => {
       console.log(`Server running on ${PORT}`);
     });
-  }catch(error){
+  } catch (error) {
     console.error("Could not start the server", error.message);
   }
 }

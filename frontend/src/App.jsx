@@ -1,4 +1,5 @@
 import Home from "./pages/Home";
+import { lazy,Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import NotFound from "./pages/NotFound";
@@ -14,6 +15,7 @@ import GuestRoute from "./routes/GuestRoute";
 import Students from "./pages/Students";
 import RoleRoute from "./routes/RoleRoute";
 import AdminUsers from "./pages/AdminUsers";
+const Profile = lazy(()=> import("./pages/Profile"))
 
 export default function App() {
   useEffect(() => {
@@ -21,6 +23,7 @@ export default function App() {
   }, []);
 
   return (
+    <Suspense fallback={<p className="p-10 text-center text-slate-600">Loading Page...</p>}>
     <Routes>
       <Route element={<Layout />}>
         {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
@@ -34,6 +37,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/students" element={<Students />} />
+          <Route path="/profile" element={<Profile />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />
           </Route>
@@ -42,5 +46,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }
