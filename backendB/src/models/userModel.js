@@ -67,4 +67,5 @@ export async function setAvatar(id, avatarPath) {
     `UPDATE users SET avatar_path = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
     [avatarPath, id],
   );
+  return result.rows[0];
 }
