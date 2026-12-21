@@ -1,3 +1,3 @@
-export function uploadUrl(path) {
-  return `${import.meta.VITE_UPLOADS_URL}/${path}`;
+export function uploadUrl(path){
+    return `${import.meta.env.VITE_UPLOADS_URL}/${path}`;
 }
