@@ -1,4 +1,3 @@
-import Home from "./pages/Home";
 import { lazy,Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
@@ -10,12 +9,13 @@ import Register from "./pages/Register";
 import { useEffect } from "react";
 import { api } from "./api/client";
 import ProtectedRoute from "./routes/ProtectedRoute";
-import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
-import Students from "./pages/Students";
 import RoleRoute from "./routes/RoleRoute";
-import AdminUsers from "./pages/AdminUsers";
 const Profile = lazy(()=> import("./pages/Profile"))
+const Dashboard = lazy(()=>import("./pages/Dashboard"))
+const AdminUsers = lazy(()=> import("./pages/AdminUsers"))
+const Students = lazy(()=>import("./pages/Students"))
+const Home = lazy(()=>import("./pages/Home"))
 
 export default function App() {
   useEffect(() => {
