@@ -28,7 +28,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
 app.use(
-  "/uploads/avatar",
+  "/uploads/avatars",
   express.static(path.join(UPLOAD_ROOT, "avatars"), { maxAge: "7d" }),
 );
 
