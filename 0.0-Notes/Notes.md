@@ -88,7 +88,7 @@ type(scope): short description
 ```
 
 - **type:** The category of change.
-- **scope:** The part of the project affected (optional).
+- **scope:** The part of the project affected.
 - **description:** A short explanation of what you changed.
 
 **Remember:** Keep commit messages short, clear, and meaningful.
