@@ -12,6 +12,7 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js"
 import { protect } from "./src/middleware/authMiddleware.js";
 import cors from "cors";
+import courseRoute from "./src/routes/courseRoutes.js";
 
 const app = express();
 const PORT = 8000;
@@ -52,6 +53,7 @@ app.get("/api/about", (req, res) => {
 
 app.use("/api/students",protect, studentsRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/courses", protect, courseRoute);
 app.use("/api/profile", protect, profileRoutes);
 
 app.use(notFound);
