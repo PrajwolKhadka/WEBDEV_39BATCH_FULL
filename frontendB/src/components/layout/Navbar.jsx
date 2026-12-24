@@ -70,6 +70,9 @@ backdrop-blur"
               <Button as={Link} to="/dashboard" variant="ghost">
                 Dashboard
               </Button>
+              <Button as={Link} to="/courses" variant="ghost">
+                Courses
+              </Button>
               <Button as={Link} to="/students" variant="ghost">
                 Students
               </Button>

@@ -1,12 +1,13 @@
-import Container from "../layout/container";
-import Button from "../ui/Button";
 import { Link } from "react-router-dom";
+import Container from "../layout/Container";
+import Button from "../ui/Button";
+import heroImage from "../../assets/hero.jpeg";
 export default function Hero() {
   return (
     <section id="top" className="bg-linear-to-b from-brand-50 to-white">
       <Container className="py-16 text-center sm:py-24">
         <p
-          className="inline-block bg-brand-100 px-3 py-1 text-sm
+          className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm
 font-semibold text-brand-700"
         >
           Campus Management System
@@ -29,6 +30,15 @@ sm:text-5xl lg:text-6xl"
             See features
           </Button>
         </div>
+        <img
+          src={heroImage}
+          alt="Students walking across the campus"
+          width="1200"
+          height="800"
+          fetchPriority="high"
+          className="mx-auto mt-12 aspect-3/2 w-full max-w-3xl rounded-2xl
+object-cover shadow-lg"
+        />
       </Container>
     </section>
   );
