@@ -1,4 +1,4 @@
-import { lazy,Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import NotFound from "./pages/NotFound";
@@ -11,12 +11,14 @@ import { api } from "./api/client";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
 import RoleRoute from "./routes/RoleRoute";
-const Profile = lazy(()=> import("./pages/Profile"))
-const Dashboard = lazy(()=>import("./pages/Dashboard"))
-const AdminUsers = lazy(()=> import("./pages/AdminUsers"))
-const Students = lazy(()=>import("./pages/Students"))
-const Home = lazy(()=>import("./pages/Home"))
-const Courses = lazy(()=> import("./pages/Courses"))
+const Profile = lazy(() => import("./pages/Profile"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const AdminUsers = lazy(() => import("./pages/AdminUsers"));
+const Students = lazy(() => import("./pages/Students"));
+const Home = lazy(() => import("./pages/Home"));
+const Courses = lazy(() => import("./pages/Courses"));
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 export default function App() {
   useEffect(() => {
@@ -24,30 +26,37 @@ export default function App() {
   }, []);
 
   return (
-    <Suspense fallback={<p className="p-10 text-center text-slate-600">Loading Page...</p>}>
-    <Routes>
-      <Route element={<Layout />}>
-        {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
-        <Route path="/" element={<Home />} />
-        {/* Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto user jasko token invalid vako xa */}
-        <Route element={<GuestRoute />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-        </Route>
+    <Suspense
+      fallback={
+        <p className="p-10 text-center text-slate-600">Loading Page...</p>
+      }
+    >
+      <Routes>
+        <Route element={<Layout />}>
+          {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
+          <Route path="/" element={<Home />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/students" element={<Students />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route element={<RoleRoute roles={["admin"]} />}>
-            <Route path="/admin/users" element={<AdminUsers />} />
+          {/* Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto user jasko token invalid vako xa */}
+          <Route element={<GuestRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
           </Route>
-        </Route>
 
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/students" element={<Students />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route element={<RoleRoute roles={["admin"]} />}>
+              <Route path="/admin/users" element={<AdminUsers />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </Suspense>
   );
 }

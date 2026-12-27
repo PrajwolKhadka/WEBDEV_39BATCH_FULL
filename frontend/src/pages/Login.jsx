@@ -8,7 +8,6 @@ import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
 export default function Login() {
-
   const { login } = useAuth();
   const location = useLocation();
 
@@ -17,7 +16,7 @@ export default function Login() {
 
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  
+
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
@@ -74,6 +73,14 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
         />
+        <div className="-mt-2 text-right">
+          <Link
+            to="/forgot-password"
+            className="text-sm font-semibold text-brand-700"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>
