@@ -15,8 +15,9 @@ import AdminUsers from "./pages/AdminUsers";
 
 import { lazy,Suspense } from "react";
 const Profile = lazy(()=> import("./pages/Profile"))
-const Courses = lazy(()=> import("./pages/Courses")
-)
+const Courses = lazy(()=> import("./pages/Courses"))
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);
@@ -27,6 +28,8 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
 
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
